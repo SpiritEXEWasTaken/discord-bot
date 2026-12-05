@@ -191,3 +191,14 @@ Config file: `[backup] dir = "data/backups"`, `keep = 7`.
 |---|---|---|
 | `giveaway.channel` | channel ID | `/giveaway start` posts here instead of the current channel |
 | `giveaway.ping_role` | role ID | Pinged when a giveaway starts |
+
+## YouTube new-video announcements
+Reads a channel's public feed every 10 minutes (no API key). The first check only records existing videos, so nothing old is posted.
+| Key | Value | Purpose |
+|---|---|---|
+| `youtube.id` | YouTube channel ID (`UC...`) | Turns it on |
+| `youtube.channel` | channel ID | Where to post |
+| `youtube.role` | role ID | Pinged with each new video (optional) |
+| `youtube.name` | text | Name shown in the message (default: the YouTube channel's name) |
+| `youtube.message` | text | Optional template with `{channel}`, `{title}`, `{url}` |
+If more than 3 new videos appear at once, only the newest 3 are posted.

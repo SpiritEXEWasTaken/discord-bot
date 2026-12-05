@@ -19,7 +19,7 @@ database, no external services, AGPL-3.0 licensed.
 - **Security:** honeypot channel, in-Discord verification (button + quick check, 3 tries), AutoMod (invites, mentions, caps, zalgo, banned words, flooding), raid lockdown, logs for messages, members and mod actions.
 - **Moderation:** warn (3 strikes), timeout, kick, ban, tempban, softban, purge, `/clear`, slowmode, lock, nick, cases and history, reports.
 - **Community:** tickets, welcome and goodbye, reaction-role menus, XP and levels with role rewards, starboard, sticky messages.
-- **Fun and tools:** giveaways, polls, reminders, AFK, tags, auto-responses, scheduled announcements, `/help`, `/serverinfo`, `/userinfo`, `/avatar`.
+- **Fun and tools:** giveaways, polls, reminders, AFK, tags, auto-responses, scheduled announcements, YouTube new-video alerts, `/help`, `/serverinfo`, `/userinfo`, `/avatar`.
 - **Admin CLI (`botctl`):** manage the server from a terminal over a local Unix socket. Nothing is exposed to the network. See [CLI.md](CLI.md).
 - **Safe by design:** destructive actions need `--confirm`, `--dry-run` shows what would happen, daily database backups with rotation.
 - **LanternFall stats:** a disabled stub, ready for a game API later.

@@ -69,9 +69,22 @@ pub async fn on_remove_button(ctx: &serenity::Context, data: &Data, click: &sere
 
 /// A deleted message: the stored text goes in an embed with a Remove from log button. Messages that were
 /// never stored (sent before the bot kept messages) get a short note instead.
+/// True if `channel` is one of the configured log channels.
+pub fn is_log_channel(channel: ChannelId, logs: &[Option<ChannelId>]) -> bool {
+    logs.iter().flatten().any(|c| *c == channel)
+}
+
 pub async fn message_deleted(ctx: &serenity::Context, data: &Data, guild: GuildId, channel: ChannelId, id: serenity::MessageId) -> Result<(), Error> {
     if crate::sticky::take_own_delete(id.get()) {
         return Ok(()); // the bot replaced its own sticky message; not worth logging
+    }
+    // Deleting an entry in a log channel must not create another log entry.
+    let mut log_channels = Vec::new();
+    for key in ["log.messages", "log.members", "modlog.channel"] {
+        log_channels.push(settings::channel(&data.db, guild, key).await?);
+    }
+    if is_log_channel(channel, &log_channels) {
+        return Ok(());
     }
     let stored = crate::messagestore::mark_deleted(&data.db, guild, id).await?;
     let Some(log) = settings::channel(&data.db, guild, "log.messages").await? else {
@@ -150,4 +163,17 @@ pub async fn member_left(ctx: &serenity::Context, data: &Data, guild: GuildId, u
         post(ctx, log, &format!("➖ {} (`{}`) left.", user.name, user.id)).await;
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn log_channels_are_recognised() {
+        let logs = [Some(ChannelId::new(1)), None, Some(ChannelId::new(3))];
+        assert!(is_log_channel(ChannelId::new(3), &logs));
+        assert!(!is_log_channel(ChannelId::new(2), &logs));
+        assert!(!is_log_channel(ChannelId::new(1), &[None]));
+    }
 }

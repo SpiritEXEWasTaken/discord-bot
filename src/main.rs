@@ -14,6 +14,7 @@ mod security;
 mod sticky;
 mod tickets;
 mod welcome;
+mod youtube;
 
 use std::sync::Arc;
 use std::time::Instant;
@@ -105,6 +106,7 @@ async fn main() -> anyhow::Result<()> {
                 moderation::spawn_tempban_expiry(ctx.http.clone(), pool.clone());
                 messagestore::spawn_prune(pool.clone());
                 community::spawn_scheduler(ctx.http.clone(), pool.clone());
+                youtube::spawn(ctx.http.clone(), pool.clone());
                 {
                     let (http, db) = (ctx.http.clone(), pool.clone());
                     tokio::spawn(async move {
