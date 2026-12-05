@@ -1,0 +1,3 @@
+# Banned words for AutoMod. One word per line. Lines starting with # are ignored.
+# Matching is whole-word and ignores case, symbol swaps (f@ck, f.u.c.k) and repeated letters.
+# Add your server's list here, then restart the bot.

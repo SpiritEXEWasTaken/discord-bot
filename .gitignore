@@ -3,7 +3,7 @@
 .env
 config.toml
 # Runtime data and logs
-/data/
+/data/*
 # The banned-word list is public config (no secrets); the runtime data folder stays ignored.
 !/data/banned_words.txt
 /logs/
