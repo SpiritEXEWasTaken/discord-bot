@@ -78,6 +78,11 @@ pub fn overdue(joined_at: i64, now: i64, hours: u64) -> bool {
     hours > 0 && now >= joined_at.saturating_add((hours as i64).saturating_mul(3600))
 }
 
+/// "1 hour" or "24 hours".
+pub fn hours_text(hours: u64) -> String {
+    if hours == 1 { "1 hour".to_string() } else { format!("{hours} hours") }
+}
+
 /// True once a member has used up their tries.
 pub fn tries_used_up(failures: i64) -> bool {
     failures >= i64::from(MAX_TRIES)
@@ -111,7 +116,7 @@ pub async fn kick_overdue(http: &Http, db: &SqlitePool) -> anyhow::Result<usize>
             forget(db, g, u).await?;
             continue;
         }
-        let reason = format!("Did not verify within {hours} hours. You can rejoin and verify.");
+        let reason = format!("Did not verify within {}. You can rejoin and verify.", hours_text(hours));
         match actions::kick(http, db, guild, None, user, &reason).await {
             Ok(_) => kicked += 1,
             Err(e) => tracing::warn!("could not kick unverified member {u}: {e:#}"),
@@ -255,6 +260,12 @@ mod tests {
         assert!(!overdue(0, 1_000_000, 0));
         assert!(!overdue(1000, 1000 + 24 * 3600 - 1, 24));
         assert!(overdue(1000, 1000 + 24 * 3600, 24));
+    }
+
+    #[test]
+    fn hours_are_pluralised() {
+        assert_eq!(hours_text(1), "1 hour");
+        assert_eq!(hours_text(24), "24 hours");
     }
 
     #[test]
