@@ -4,7 +4,7 @@
 ![Language: Rust](https://img.shields.io/badge/made%20with-Rust-DEA584?logo=rust&logoColor=white)
 ![Platform: Linux](https://img.shields.io/badge/platform-Linux-FCC624?logo=linux&logoColor=black)
 ![AI-assisted](https://img.shields.io/badge/AI--assisted-Claude%20Code-D97757?logo=claude&logoColor=white)
-![Last commit](https://img.shields.io/github/last-commit/GoboVR/discord-bot)
+![Last commit](https://img.shields.io/github/last-commit/SpiritEXEWasTaken/discord-bot)
 
 > [!WARNING]
 > **AI-assisted.** This project was written with an AI coding assistant and only lightly reviewed by a human.
