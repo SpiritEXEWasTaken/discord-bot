@@ -1,0 +1,29 @@
+[Unit]
+Description=discord-bot (GoboVR Discord bot)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=discord-bot
+Group=discord-bot
+# Install folder holds the binary, config.toml, .env (chmod 600), data/ and logs/.
+WorkingDirectory=/opt/discord-bot
+ExecStart=/opt/discord-bot/discord-bot
+Restart=on-failure
+RestartSec=5
+
+# Hardening: the bot only needs its own folder and the network.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/discord-bot/data /opt/discord-bot/logs
+
+# Admin socket for botctl: /run/discord-bot/admin.sock, group discord-bot (mode 0660).
+# Members of the discord-bot group (the admin user) can use botctl; nobody else can.
+RuntimeDirectory=discord-bot
+RuntimeDirectoryMode=0750
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,21 @@
+/target
+# Secrets and server-specific config
+.env
+config.toml
+# Runtime data and logs
+/data/
+# The banned-word list is public config (no secrets); the runtime data folder stays ignored.
+!/data/banned_words.txt
+/logs/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.log
+# Built binaries and database backups stay local
+/bin/
+/backups/
+# Private working notes (contain server IDs); not part of the public repo
+/PROGRESS.md
+/NEXT_SESSION.md
+/PHASE4_PROMPT.md
+/ORIGINAL_BRIEF.md

@@ -1,0 +1,20 @@
+# Copy to config.toml and edit. config.toml is gitignored (it holds your server's IDs).
+# Secrets go in .env (see .env.example), never here.
+
+[bot]
+# Dev/test guild for instant slash-command updates. Leave commented out for global commands.
+# guild_id = 123456789012345678
+# Number of shards. Leave commented out for auto.
+# shards = 1
+# The "Playing ..." status of the bot (default LanternFall). Empty text turns it off.
+# activity = "LanternFall"
+
+[database]
+path = "data/bot.sqlite"
+
+[logging]
+dir = "logs"
+# error | warn | info | debug | trace   (RUST_LOG overrides this)
+level = "info"
+# Daily log files kept before the oldest is deleted.
+max_files = 14
